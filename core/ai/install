@@ -5,8 +5,15 @@ set -euo pipefail
 dfl inject --link "$DOTF/core/ai/AGENTS.md" ~/.codex/AGENTS.md
 dfl inject --link "$DOTF/core/ai/AGENTS.md" ~/.claude/CLAUDE.md
 
-if dfl has-command codex; then
-  codex --strict-config \
-    -c 'tui.keymap.global.submit="ctrl-enter"' \
-    -c 'tui.keymap.editor.insert_newline="enter"'
+# Codex: enter = newline, ctrl+enter = submit (-c overrides don't persist, so write the config)
+codex_config=~/.codex/config.toml
+if [[ -f "$codex_config" ]] && ! grep -q '^\[tui\.keymap\.global\]' "$codex_config"; then
+  cat >>"$codex_config" <<'TOML'
+
+[tui.keymap.global]
+submit = "ctrl-enter"
+
+[tui.keymap.editor]
+insert_newline = "enter"
+TOML
 fi
