@@ -68,6 +68,7 @@ if OS.mac?
   cask "font-fredoka"
   cask "font-huninn"
   cask "font-playpen-sans-hebrew"
+  cask "font-saira"
   cask "font-suez-one"
   cask "font-open-sans-hebrew-condensed"
   cask "font-open-sans-hebrew"
