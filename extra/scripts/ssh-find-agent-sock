@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Prints the socket path of the running local ssh-agent.
 # Supports both the launchd path (.../Listeners) and the newer OpenSSH path (~/.ssh/agent/s.*.agent.*).
-# Usage (in ~/.local/machine.bash): export SSH_AUTH_SOCK="$(find-ssh-agent-sock)"
+# Usage (in ~/.local/machine.bash): export SSH_AUTH_SOCK="$(ssh-find-agent-sock)"
 #   --list   print all matching sockets, one per line
 
 socks() {
@@ -14,7 +14,7 @@ case "${1:-}" in
 --list) socks ;;
 "") socks | head -n 1 ;;
 *)
-  echo "Usage: find-ssh-agent-sock [--list]" >&2
+  echo "Usage: ssh-find-agent-sock [--list]" >&2
   exit 1
   ;;
 esac
