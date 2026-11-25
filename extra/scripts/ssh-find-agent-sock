@@ -4,10 +4,14 @@
 # Usage (in ~/.local/machine.bash): export SSH_AUTH_SOCK="$(ssh-find-agent-sock)"
 #   --list   print all matching sockets, one per line
 
+# The local launchd agent (.../Listeners) comes first, then the per-session agents
+# in ~/.ssh/agent (created by incoming ssh sessions, they die with the session).
 socks() {
   lsof -a -U -c ssh-agent |
-    awk '$NF ~ /\/Listeners$/ || $NF ~ /\/\.ssh\/agent\/s\.[^\/]+\.agent\.[^\/]+$/ {print $NF}' |
-    sort -u
+    awk '
+      $NF ~ /\/Listeners$/ {print "0 " $NF}
+      $NF ~ /\/\.ssh\/agent\/s\.[^\/]+\.agent\.[^\/]+$/ {print "1 " $NF}' |
+    sort -u | cut -d' ' -f2-
 }
 
 case "${1:-}" in
