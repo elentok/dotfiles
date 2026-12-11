@@ -54,6 +54,7 @@ local pack_specs = {
   gh("folke/which-key.nvim"),
   gh("ptdewey/yankbank-nvim"),
   gh("smart-splits-nvim/smart-splits.nvim"),
+  gh("rawnly/smart-splits-backend-rex"),
   gh("mason-org/mason.nvim"),
   gh("obsidian-nvim/obsidian.nvim"),
   gh("MeanderingProgrammer/render-markdown.nvim"),

@@ -54,6 +54,7 @@ if OS.mac?
   brew "grep"
   brew "terminal-notifier"
 
+  cask "rex-app"
   cask "kitty"
   cask "hammerspoon"
   cask "keepingyouawake" # UI for caffeinate

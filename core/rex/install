@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+dfl mkdir ~/.config
+dfl symlink "$DOTF/core/rex" ~/.config/rex
+
+if dfl has-command rex; then
+  rex config reload
+fi

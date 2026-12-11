@@ -107,6 +107,10 @@
       "rev": "ae5aef7e62faf16228d570757e97ca92bf49f849",
       "src": "https://github.com/Wansmer/sibling-swap.nvim"
     },
+    "smart-splits-backend-rex": {
+      "rev": "13950be0566162a54d8e5225dadf6de2399e2ea4",
+      "src": "https://github.com/rawnly/smart-splits-backend-rex"
+    },
     "smart-splits.nvim": {
       "rev": "12e3fed9727567309770ff81083a380ad73912ec",
       "src": "https://github.com/smart-splits-nvim/smart-splits.nvim"
