@@ -41,7 +41,7 @@ hs.hotkey.bind(
 
 bindApp({ "cmd" }, "2", "Google Chrome")
 
-bindApp({ "cmd" }, "3", "kitty")
+bindApp({ "cmd" }, "3", "Rex")
 
 bindApp({ "cmd" }, "4", "Slack")
 
