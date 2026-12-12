@@ -1,7 +1,4 @@
-rex.bind("cmd+e>r", function()
-  os.execute("rex config reload")
-  return true
-end)
+rex.bind("cmd+e>r", "client.config.reload")
 
 rex.bind("cmd+e>v", "pane.split", { direction = "right" })
 rex.bind("cmd+e>s", "pane.split", { direction = "down" })
@@ -12,6 +9,7 @@ rex.bind("cmd+e>.", "client.tab.next")
 rex.bind("cmd+e>h", "pane.copy_mode.enter")
 
 rex.bind("cmd+e>i", "pane.insert_path")
+rex.bind("cmd+e>t", "client.quick_terminal.toggle")
 
 local skip = {
   e = true, -- leader
