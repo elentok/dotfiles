@@ -11,6 +11,8 @@ rex.bind("cmd+e>h", "pane.copy_mode.enter")
 rex.bind("cmd+e>i", "pane.insert_path")
 rex.bind("cmd+e>t", "client.quick_terminal.toggle")
 
+rex.bind("cmd+e>f", "pane.new_floating")
+
 local skip = {
   e = true, -- leader
   -- c = true, -- copy
